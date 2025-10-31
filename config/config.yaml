@@ -1,0 +1,44 @@
+﻿project:
+  name: house-price-prediction
+  version: 1.0.0
+
+data:
+  raw_path: data/raw/housing.csv
+  processed_path: data/processed/housing_processed.csv
+  test_size: 0.2
+  random_state: 42
+
+features:
+  numerical:
+    - square_feet
+    - bedrooms
+    - bathrooms
+    - age
+    - lot_size
+  categorical:
+    - location
+    - property_type
+    - condition
+  target: price
+
+model:
+  type: random_forest
+  params:
+    n_estimators: 100
+    max_depth: 6
+    random_state: 42
+  save_path: models/model.pkl
+
+evaluation:
+  metrics:
+    - rmse
+    - mae
+    - r2_score
+
+mlflow:
+  experiment_name: house-price-prediction
+  tracking_uri: ./mlruns
+
+api:
+  host: 0.0.0.0
+  port: 8000
